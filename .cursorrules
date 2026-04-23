@@ -1,0 +1,25 @@
+# WhatsApp Business FAQ Agent - Cursor Rules
+
+## Project Overview
+AI-powered WhatsApp customer support agent for small businesses.
+Detects customer intent (rule-based) and generates context-aware replies using Groq LLM.
+
+## Code Style
+- Python 3.10+
+- Always use type hints
+- Keep functions under 30 lines
+- Use dotenv for all secrets
+
+## Architecture Rules
+- classifier.py: NO API calls allowed (pure logic only)
+- logger.py: NO API calls (file I/O only)
+- agent.py: Only file that calls Groq API
+
+## Security
+- NEVER hardcode API keys
+- Always use os.getenv()
+- .env file is gitignored
+
+## AI Model
+- Use llama-3.3-70b-versatile for all Groq API calls
+- max_tokens: 200 for replies, 150 for benchmarks
